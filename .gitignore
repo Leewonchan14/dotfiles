@@ -15,3 +15,6 @@ pi/.pi/.pi/
 
 # tmux — TPM 플러그인 (TPM이 자동 설치, git submodule 미사용)
 tmux/.config/tmux/plugins/
+
+# karabiner — 자동 백업
+karabiner/.config/karabiner/automatic_backups/
