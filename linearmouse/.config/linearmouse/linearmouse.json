@@ -64,8 +64,7 @@
       "if": {
         "device": {
           "vendorID": "0x16c0",
-          "productID": "0x27da",
-          "productName": "Karabiner DriverKit VirtualHIDPointing"
+          "productID": "0x27da"
         }
       },
       "scrolling": {
