@@ -1,0 +1,79 @@
+{
+  "$schema": "https://schema.linearmouse.app/0.11.0",
+  "schemes": [
+    {
+      "buttons": {
+        "universalBackForward": true
+      },
+      "if": {
+        "device": {
+          "category": "mouse",
+          "productID": "0x22c",
+          "productName": "VM100 V2 BT3.0",
+          "serialNumber": "58:55:85:61:C0:46",
+          "vendorID": "0x5ac"
+        }
+      },
+      "scrolling": {
+        "acceleration": {
+          "vertical": 1
+        },
+        "modifiers": {
+          "vertical": {
+            "command": {
+              "type": "pinchZoom"
+            }
+          }
+        },
+        "reverse": {
+          "vertical": true
+        }
+      }
+    },
+    {
+      "if": {
+        "device": {
+          "category": "mouse",
+          "productID": "0xc52f",
+          "productName": "USB Receiver",
+          "vendorID": "0x46d"
+        }
+      },
+      "scrolling": {
+        "reverse": {
+          "vertical": true
+        }
+      }
+    },
+    {
+      "if": {
+        "device": {
+          "category": "trackpad",
+          "productID": "0x0",
+          "productName": "Apple Internal Keyboard / Trackpad",
+          "vendorID": "0x0"
+        }
+      },
+      "scrolling": {
+        "reverse": {
+          "vertical": false
+        }
+      }
+    },
+    {
+      "if": {
+        "device": {
+          "vendorID": "0x16c0",
+          "productID": "0x27da",
+          "productName": "Karabiner DriverKit VirtualHIDPointing"
+        }
+      },
+      "scrolling": {
+        "distance": {
+          "vertical": "3",
+          "horizontal": "3"
+        }
+      }
+    }
+  ]
+}
