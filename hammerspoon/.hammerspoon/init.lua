@@ -34,7 +34,7 @@ end)
 -- 빠르게 열기 위해 OCR 서버를 미리 띄워 두고, 캡처와 동시에 nvim을 띄운다.
 -- 먼저 뜬 nvim(ocr_wait.lua)은 응답 파일이 생기면 결과를 연다.
 -- ─────────────────────────────────────────────
-local ocrDir = os.getenv("HOME") .. "/Desktop/project/ocr-nvim"
+local ocrDir = hs.configdir .. "/ocr-nvim"
 local ocrServer, ocrBuffer = nil, ""
 local ocrReplyPath = nil -- 처리 중인 요청의 응답 파일. nil이면 쉬는 중
 local ocrTimeout, ocrCapture, ocrOpen = nil, nil, nil
