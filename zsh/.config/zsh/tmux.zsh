@@ -1,5 +1,7 @@
 bindkey "^a" vi-beginning-of-line
 bindkey "^e" vi-end-of-line
+# Alt-e: 입력 중인 명령을 $EDITOR(nvim)로 열어 편집 (oh-my-zsh가 위젯 등록, 기본 키는 Ctrl-X Ctrl-E)
+bindkey "^[e" edit-command-line
 # tmux escape-time: Escape 수신 후 시퀀스 완료를 기다리는 시간 (ms)
 # 기본값 500ms. 10ms로 설정하면 Vim 등에서 ESC 입력 딜레이가 줄지만,
 # macOS 한글(두벌식) IME 조합 중 방향키를 누를 때 IME가 preedit을
