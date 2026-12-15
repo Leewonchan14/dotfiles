@@ -10,3 +10,6 @@ keybind = super+arrow_left=text:\x1b[H
 font-family = "MesloLGS NF"
 # iTerm2 Default 프로필에서 옮긴 색. macOS 라이트/다크 모드에 따라 바뀐다
 theme = light:iTerm2 Mine Light,dark:iTerm2 Mine Dark
+
+# 왼쪽 Option을 Alt로 보낸다 (zsh Alt+E 등). ABC 배열에서는 기본값이 꺼짐. 오른쪽 Option은 특수문자 입력용
+macos-option-as-alt = left
