@@ -1,28 +1,95 @@
-providers: 
-  webSearch: exa
-edit: 
-  mode: replace
-inspect_image: 
+secrets:
   enabled: true
-browser: 
+web_search:
+  enabled: true
+edit:
+  mode: hashline
+browser:
   enabled: false
 symbolPreset: nerd
-theme: 
+theme:
   dark: titanium
   light: light
-setupVersion: 1
-disabledProviders: 
+setupVersion: 2
+disabledProviders:
   - claude
   - gemini
-modelRoles: 
-  default: opencode-go/deepseek-v4-flash:xhigh
-  vision: opencode-go/mimo-v2.5:off
-  slow: opencode-go/deepseek-v4-pro:xhigh
-  smol: opencode-go/deepseek-v4-flash:xhigh
-  designer: opencode-go/deepseek-v4-flash:xhigh
-  commit: opencode-go/deepseek-v4-flash:xhigh
-  task: opencode-go/deepseek-v4-flash:xhigh
-display: 
+  - amazon-bedrock
+  - bedrock-mantle
+  - opencode-zen
+  - ollama
+  - llama.cpp
+  - lm-studio
+  - opencode
+modelRoles:
+  vision: opencode-go/deepseek-v4.1-flash:off
+  designer: opencode-go/deepseek-v4.1-flash:max
+  commit: opencode-go/deepseek-v4.1-flash:max
+  advisor: deepseek/deepseek-v4-flash:xhigh
+  plan: opencode-go/deepseek-v4.1-flash
+  slow: opencode-go/deepseek-v4.1-flash:max
+  tiny: opencode-go/deepseek-v4.1-flash:max
+  default: opencode-go/deepseek-v4.1-flash:max
+  web: web/exa
+  smol: opencode-go/deepseek-v4.1-flash:max
+  task: opencode-go/deepseek-v4.1-flash:max
+display:
   shimmer: disabled
-terminal: 
-  showImages: false
+  showTurnTime: true
+  cacheMissMarker: true
+  hideToolActivity: false
+terminal:
+  showImages: true
+paste:
+  largeMenuThreshold: 0
+tools:
+  xdev: false
+disabledExtensions: []
+hideThinkingBlock: true
+plan:
+  defaultOnStartup: false
+exa:
+  enabled: true
+dev:
+  autoqaConsent: denied
+composer:
+  shape: pi
+defaultThinkingLevel: max
+statusLine:
+  compactThinkingLevel: false
+codexResets:
+  autoRedeem: "no"
+retry:
+  fallbackChains:
+    web:
+      - web/perplexity
+      - google-gemini-cli/gemini-2.5-flash
+      - google-antigravity/gemini-2.5-flash
+      - google/gemini-2.5-flash
+      - anthropic/claude-haiku-4-5
+      - openai-codex/gpt-5.6-luna
+      - xai/grok-4.5
+      - web/zai
+      - web/tinyfish
+      - web/jina
+      - web/kagi
+      - web/tavily
+      - web/firecrawl
+      - web/brave
+      - web/kimi
+      - web/parallel
+      - web/synthetic
+      - web/searxng
+      - web/startpage
+      - web/duckduckgo
+      - web/ecosia
+      - web/google
+      - web/mojeek
+      - web/public
+      - openai-codex/gpt-6-luna
+      - openai-codex/gpt-5.6
+      - openai-codex/gpt-5.5
+      - openai/gpt-6-luna
+      - openai/gpt-5.6-luna
+      - xai-oauth/grok-4.5
+      - web/ollama

@@ -103,8 +103,9 @@ cd ~/.dotfiles && stow */
 
 | 서버 | 방식 | directTools | 비고 |
 |------|------|-------------|------|
-| `chrome-devtools` | `npx -y chrome-devtools-mcp@latest --autoConnect` | true | 브라우저 자동화 |
+| `nodriver` | `uvx nodriver-mcp` | true | 브라우저 자동화 (CDP 탐지 우회) |
 | `notion` | OAuth (`https://mcp.notion.com/mcp`, lifecycle: lazy) | true | Notion API |
+
 
 ### 키바인딩 (`agent/keybindings.yml`)
 
@@ -358,8 +359,8 @@ tmux new -s <name>  # 이름 지정 새 세션
 - **위험 명령어** (`rm -rf`, `sudo`, `chmod 777` 등): permission-gate 확장이 승인 요청
 
 ### 브라우저 자동화
-- `chrome-devtools` MCP 사용 가능 (웹 페이지 분석, 스크린샷, 폼 작성)
-- Notion에 이미지를 업로드할 때는 Notion MCP를 사용하지 말고, chrome-devtools로 브라우저를 직접 열어 `/image` 블록을 생성하여 업로드
+- `nodriver` MCP 사용 가능 (CDP 탐지 우회, 웹 페이지 분석, 스크린샷, 폼 작성)
+- Notion에 이미지를 업로드할 때는 Notion MCP를 사용하지 말고, nodriver로 브라우저를 직접 열어 `/image` 블록을 생성하여 업로드
 
 ### 코드 품질
 - LSP 통합으로 타입 체크, 자동완성, 정의 이동 사용
