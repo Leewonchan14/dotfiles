@@ -4,4 +4,5 @@ tui.input.newLine:
 app.message.enqueue:
   - alt+enter
 app.exit: []
-app.model.cycleForward: []
+app.model.cycleForward: Ctrl+P
+# app.model.cycleBackward: Alt+Shift+P
