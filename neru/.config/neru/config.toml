@@ -58,9 +58,9 @@ text = "#E8EEFF"
 # See https://github.com/y3owk1n/neru/blob/main/docs/reference/cli.md
 [hotkeys]
 "Ctrl+Primary+Space" = "hints"
-"Primary+Shift+G" = "grid"
-"Primary+Shift+C" = "recursive_grid"
+"Primary+Shift+G" = "__disabled__"            # grid 단축키 끔 (줄만 지우면 기본값이 다시 들어옴)
 "Primary+Shift+B" = "bisect"
+"Primary+Shift+C" = "__disabled__"            # recursive_grid 단축키 끔 (줄만 지우면 기본값이 다시 들어옴)
 "Primary+Shift+S" = "scroll"
 "Ctrl+Primary+V" = ["action move_mouse --window", "vim --toggle"]
 
