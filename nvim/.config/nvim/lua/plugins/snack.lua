@@ -2,8 +2,16 @@ return {
   "folke/snacks.nvim",
   opts = {
     picker = {
-      ignored = true,
-      hidden = true,
+      sources = {
+        files = {
+          hidden = true,
+          ignored = true,
+        },
+        grep = {
+          hidden = true,
+          ignored = true,
+        },
+      },
     },
   },
 }
