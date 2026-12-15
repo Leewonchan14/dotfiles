@@ -1,0 +1,12 @@
+# Cmd+Shift+E: herdr의 edit_scrollback(prefix ctrl+a, e)을 보내 지금 pane을 $EDITOR(nvim, LazyVim)로 연다
+# herdr 밖(일반 셸)에서 누르면 ctrl+a, e가 그대로 셸로 들어가니 주의
+keybind = cmd+shift+e=text:\x01e
+# Cmd+Alt+Shift+E: herdr 없이 쓸 때 Ghostty scrollback 전체를 .txt 기본 앱으로 연다
+keybind = cmd+alt+shift+e=write_scrollback_file:open
+# Cmd+←: 기본값 \x01(ctrl+a)이 herdr/tmux prefix와 겹쳐서 Home 키를 보낸다
+keybind = super+arrow_left=text:\x1b[H
+
+# p10k가 MesloLGS NF 기준이라 iTerm2·VS Code와 같은 폰트를 쓴다
+font-family = "MesloLGS NF"
+# iTerm2 Default 프로필에서 옮긴 색. macOS 라이트/다크 모드에 따라 바뀐다
+theme = light:iTerm2 Mine Light,dark:iTerm2 Mine Dark
