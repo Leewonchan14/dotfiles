@@ -4,6 +4,24 @@
             "complex_modifications": {
                 "rules": [
                     {
+                        "manipulators": [
+                            {
+                                "description": "Change caps_lock to command+control+option+shift.",
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "left_shift",
+                                        "modifiers": ["left_command", "left_control", "left_option"]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "right_shift + j 키 누름을 마우스 왼쪽 클릭으로 변경",
                         "enabled": false,
                         "manipulators": [
@@ -1639,36 +1657,51 @@
                         ]
                     },
                     {
+                        "description": "Change right_command+;/n to backspace",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "semicolon",
+                                    "modifiers": {
+                                        "mandatory": ["right_command"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "key_code": "delete_or_backspace" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "n",
+                                    "modifiers": {
+                                        "mandatory": ["right_command"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "key_code": "delete_or_backspace" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "Esc → English (터미널 앱)",
                         "manipulators": [
                             {
-                                "type": "basic",
-                                "from": {
-                                    "key_code": "escape"
-                                },
-                                "to_if_alone": [
-                                    {
-                                        "key_code": "escape"
-                                    }
-                                ],
-                                "to_after_key_up": [
-                                    {
-                                        "select_input_source": {
-                                            "language": "^en$"
-                                        }
-                                    }
-                                ],
                                 "conditions": [
                                     {
-                                        "type": "frontmost_application_if",
                                         "bundle_identifiers": [
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^com\\.googlecode\\.iterm2$",
                                             "^dev\\.warp\\.Warp-Stable$",
                                             "^com\\.apple\\.Terminal$"
-                                        ]
+                                        ],
+                                        "type": "frontmost_application_if"
                                     }
-                                ]
+                                ],
+                                "from": { "key_code": "escape" },
+                                "to_after_key_up": [{ "select_input_source": { "language": "^en$" } }],
+                                "to_if_alone": [{ "key_code": "escape" }],
+                                "type": "basic"
                             }
                         ]
                     },
@@ -1676,12 +1709,20 @@
                         "description": "tmux prefix (Ctrl+A) → English (터미널 앱)",
                         "manipulators": [
                             {
-                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.mitchellh\\.ghostty$",
+                                            "^com\\.googlecode\\.iterm2$",
+                                            "^dev\\.warp\\.Warp-Stable$",
+                                            "^com\\.apple\\.Terminal$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "a",
-                                    "modifiers": {
-                                        "mandatory": ["left_control"]
-                                    }
+                                    "modifiers": { "mandatory": ["left_control"] }
                                 },
                                 "to": [
                                     {
@@ -1689,24 +1730,8 @@
                                         "modifiers": ["left_control"]
                                     }
                                 ],
-                                "to_after_key_up": [
-                                    {
-                                        "select_input_source": {
-                                            "language": "^en$"
-                                        }
-                                    }
-                                ],
-                                "conditions": [
-                                    {
-                                        "type": "frontmost_application_if",
-                                        "bundle_identifiers": [
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.googlecode\\.iterm2$",
-                                            "^dev\\.warp\\.Warp-Stable$",
-                                            "^com\\.apple\\.Terminal$"
-                                        ]
-                                    }
-                                ]
+                                "to_after_key_up": [{ "select_input_source": { "language": "^en$" } }],
+                                "type": "basic"
                             }
                         ]
                     }
