@@ -1,0 +1,13 @@
+#!/bin/sh
+# open-link.swift를 처음 한 번(또는 바뀌었을 때) 컴파일해 실행한다. 컴파일할 수 없으면 브라우저로 연다.
+src=$(cd "$(dirname "$0")" && pwd)/open-link.swift
+dir="$HOME/Library/Caches/open-link"
+bin="$dir/open-link"
+if [ ! -x "$bin" ] || [ "$src" -nt "$bin" ]; then
+  mkdir -p "$dir"
+  if swiftc -O "$src" -o "$bin.$$" 2>"$dir/build.log"; then mv "$bin.$$" "$bin"; else
+    [ "$1" = "-v" ] && shift
+    exec open "$@"
+  fi
+fi
+exec "$bin" "$@"

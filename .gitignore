@@ -24,5 +24,7 @@ herdr/.config/herdr/*
 !herdr/.config/herdr/config.toml
 !herdr/.config/herdr/half-page.pl
 !herdr/.config/herdr/links.pl
+!herdr/.config/herdr/open-link
+!herdr/.config/herdr/open-link.swift
 !herdr/.config/herdr/scrollback.lua
 !herdr/.config/herdr/scrollback.sh

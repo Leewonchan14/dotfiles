@@ -1,6 +1,6 @@
 #!/usr/bin/perl
 # 지금 herdr pane에 나온 URL을 최신순으로 뽑아 fzf로 고르고 연다 (prefix+f).
-# Enter 열기 · Tab 여러 개 선택 · Ctrl+Y 복사 · Esc 닫기.  --list를 주면 목록만 출력한다.
+# Enter 열기(받는 앱이 있으면 앱, 없으면 브라우저) · Ctrl+O 항상 브라우저 · Tab 여러 개 선택 · Ctrl+Y 복사 · Esc 닫기.  --list를 주면 목록만 출력한다.
 use strict; use warnings; use utf8; use JSON::PP;
 binmode STDOUT, ':utf8';
 my $pane = $ENV{HERDR_ACTIVE_PANE_ID} or die "HERDR_ACTIVE_PANE_ID가 없습니다\n";
@@ -60,7 +60,8 @@ print $tmp "$_\n" for @urls; close $tmp;
 open(STDIN, '<', $path) or die $!;
 $ENV{FZF_DEFAULT_OPTS} = '--ignore-case --wrap'; # 전역 설정의 파일 미리보기·file 헤더는 URL에서 오류를 낸다
 open(my $fzf, '-|', 'fzf', '--multi', '--no-sort', '--layout=reverse', '--height=100%', '--prompt=link> ',
-  '--header=Enter 열기 · Tab 여러 개 · Ctrl+Y 복사 · Esc 닫기',
+  '--header=Enter 열기 · Ctrl+O 브라우저 · Tab 여러 개 · Ctrl+Y 복사 · Esc 닫기', '--expect=ctrl-o',
   '--bind=ctrl-y:execute-silent(perl -pe "chomp if eof" {+f} | pbcopy)+abort') or die "fzf: $!\n";
-chomp(my @picked = <$fzf>);
-system('open', @picked) if @picked;
+chomp(my ($key, @picked) = <$fzf>); # 첫 줄은 누른 키 (Enter면 빈 줄)
+my $opener = ($key // '') eq 'ctrl-o' ? 'open' : "$ENV{HOME}/.config/herdr/open-link";
+system($opener, @picked) if @picked;
