@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
   "mcpServers": {
     "chrome-devtools": {
       "command": "npx",
@@ -8,8 +9,29 @@
     "notion": {
       "type": "http",
       "url": "https://mcp.notion.com/mcp",
-      "auth": "oauth",
+      "directTools": true,
+      "oauth": {
+        "clientId": "VsI06kieYF5u4s5u"
+      },
+      "auth": {
+        "type": "oauth",
+        "credentialId": "mcp_oauth:profile:default:https://mcp.notion.com/mcp",
+        "tokenUrl": "https://mcp.notion.com/token",
+        "clientId": "VsI06kieYF5u4s5u",
+        "resource": "https://mcp.notion.com/mcp"
+      }
+    },
+    "instagram": {
+      "command": "/Users/twoone14/.local/share/mise/installs/python/3.12.12/bin/instagram-mcp",
+      "env": {
+        "INSTAGRAM_MCP_COOKIES": "/Users/twoone14/.omp/cookie.json"
+      },
       "directTools": true
+    },
+    "playwright": {
+      "directTools": true,
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--headless"]
     }
   }
 }
