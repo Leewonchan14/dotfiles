@@ -18,3 +18,11 @@ tmux/.config/tmux/plugins/
 
 # karabiner — 자동 백업
 karabiner/.config/karabiner/automatic_backups/
+
+# herdr — 소켓·로그·세션 등 실행 중 생기는 파일은 빼고 설정만 관리
+herdr/.config/herdr/*
+!herdr/.config/herdr/config.toml
+!herdr/.config/herdr/half-page.pl
+!herdr/.config/herdr/links.pl
+!herdr/.config/herdr/scrollback.lua
+!herdr/.config/herdr/scrollback.sh
