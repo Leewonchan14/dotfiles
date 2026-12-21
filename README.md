@@ -25,6 +25,7 @@ macOS 설정과 개발 환경을 Git으로 관리하는 워크스페이스입니
 | **Homebrew (Brewfile)** | ✅ | ❌ | macOS 전용 패키지 매니저 |
 | **Karabiner-Elements** | ✅ | ❌ | 키보드 리매퍼 (macOS 전용) |
 | **Ghostty** | ✅ | ❌ | 터미널 (키바인딩·폰트·테마, macOS 전용) |
+| **herdr** | ✅ | ❌ | 터미널 작업 공간 (키바인딩, 링크 선택·스크롤백 스크립트, macOS 기준) |
 | **LinearMouse** | ✅ | ❌ | 마우스·스크롤 설정 (macOS 전용) |
 | **Neru** | ✅ | ❌ | 키보드로 클릭·스크롤·vim 이동 (macOS 전용, mise로 설치) |
 | **Hammerspoon** | ✅ | ❌ | 창 관리자 (macOS 전용) |
@@ -83,6 +84,7 @@ stow pi           # ~/.pi/
 # macOS 전용 (없으면 스킵해도 무방)
 stow karabiner    # ~/.config/karabiner/
 stow ghostty      # ~/.config/ghostty/
+stow --no-folding herdr  # ~/.config/herdr/ (소켓·로그가 저장소에 섞이지 않게 파일만 링크)
 stow linearmouse  # ~/.config/linearmouse/
 stow neru         # ~/.config/neru/config.toml
 stow hammerspoon  # ~/.hammerspoon/
@@ -243,7 +245,7 @@ cd ~/.dotfiles
 stow zsh nvim tmux vim fd pi cmux
 ```
 
-> **⚠️ 주의**: Linux에서는 `brew/`, `ghostty/`, `karabiner/`, `linearmouse/`, `neru/`, `hammerspoon/`, `raycast/` 패키지는 stow하지 마세요.  
+> **⚠️ 주의**: Linux에서는 `brew/`, `ghostty/`, `herdr/`, `karabiner/`, `linearmouse/`, `neru/`, `hammerspoon/`, `raycast/` 패키지는 stow하지 마세요.  
 > macOS 전용 절대 경로나 `.zshrc` 내 `kiro-cli`, `Antigravity` 관련 라인은 수동 제거가 필요할 수 있습니다.
 
 ### 6. macOS 전용 경로 정리 (필요시)
@@ -391,6 +393,7 @@ stow -D kitty    # 심볼릭 링크 제거 (원본 파일은 그대로)
 │
 ├── karabiner/    # Karabiner-Elements 설정 — macOS 전용
 ├── ghostty/      # Ghostty 설정 (.config/ghostty/config, themes/) — macOS 전용
+├── herdr/        # herdr 설정 (.config/herdr/config.toml, 스크립트) — macOS 전용
 ├── linearmouse/  # LinearMouse 설정 (Karabiner 키보드 스크롤 가속 끔) — macOS 전용
 ├── neru/         # Neru 설정 (.config/neru/config.toml) — macOS 전용
 ├── hammerspoon/  # Hammerspoon 설정 — macOS 전용

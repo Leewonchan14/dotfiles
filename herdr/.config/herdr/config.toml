@@ -1,0 +1,57 @@
+onboarding = false
+[keys]
+prefix = "ctrl+a"
+previous_agent = "prefix+i"
+next_agent = "prefix+u"
+move_tab_previous = "prefix+<"
+move_tab_next = "prefix+>"
+edit_scrollback = "" # 아래 색상 버전(prefix+e)으로 대체
+
+[[keys.command]]
+key = "prefix+shift+s"
+type = "plugin_action"
+command = "Leewonchan14.herdr-flash.open"
+description = "Flash (jump & yank)"
+
+[[keys.command]]
+key = "prefix+e"
+type = "pane"
+description = "Scrollback in nvim (color)"
+command = "sh ~/.config/herdr/scrollback.sh"
+
+[[keys.command]]
+key = "prefix+f"
+type = "popup"
+description = "Open link (fzf)"
+command = "perl ~/.config/herdr/links.pl"
+width = "80%"
+height = "60%"
+
+# Ghostty가 PageUp/PageDown을 F13/F14로 바꿔 보낸다 (herdr는 pageup을 단축키로 받지 않음)
+[[keys.command]]
+key = "f13"
+type = "shell"
+description = "Scroll half page up"
+command = "perl ~/.config/herdr/half-page.pl up"
+
+[[keys.command]]
+key = "f14"
+type = "shell"
+description = "Scroll half page down"
+command = "perl ~/.config/herdr/half-page.pl down"
+
+[ui]
+agent_panel_sort = "spaces"
+sidebar_width = 56
+
+[ui.sidebar.agents]
+rows = [
+  ["state_icon", "machine", "workspace", "tab"],
+  ["agent"],
+]
+
+[experimental]
+switch_ascii_input_source_in_prefix = true
+
+[ui.toast]
+delivery = "system"
