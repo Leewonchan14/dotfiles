@@ -13,3 +13,7 @@ theme = light:iTerm2 Mine Light,dark:iTerm2 Mine Dark
 
 # 왼쪽 Option을 Alt로 보낸다 (zsh Alt+E 등). ABC 배열에서는 기본값이 꺼짐. 오른쪽 Option은 특수문자 입력용
 macos-option-as-alt = left
+
+# PageUp/PageDown을 F13/F14로 보내 herdr에서 반 화면씩 스크롤한다 (~/.config/herdr/half-page.pl)
+keybind = page_up=csi:57376u
+keybind = page_down=csi:57377u
