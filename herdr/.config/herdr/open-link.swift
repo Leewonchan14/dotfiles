@@ -32,6 +32,7 @@ for arg in args {
   group.enter()
   let appOnly = NSWorkspace.OpenConfiguration()
   appOnly.requiresUniversalLinks = true
+  appOnly.promptsUserIfNeeded = false // 받는 앱이 없을 때 "응용 프로그램이 없습니다" 알림을 띄우지 않는다
   NSWorkspace.shared.open(url, configuration: appOnly) { app, error in
     DispatchQueue.main.async {
       if error == nil {
