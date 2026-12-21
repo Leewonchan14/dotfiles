@@ -23,6 +23,8 @@ karabiner/.config/karabiner/automatic_backups/
 herdr/.config/herdr/*
 !herdr/.config/herdr/config.toml
 !herdr/.config/herdr/half-page.pl
+!herdr/.config/herdr/link-hints.pl
+!herdr/.config/herdr/links-common.pl
 !herdr/.config/herdr/links.pl
 !herdr/.config/herdr/open-link
 !herdr/.config/herdr/open-link.swift
