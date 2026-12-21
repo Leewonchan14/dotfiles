@@ -27,7 +27,7 @@ windows = ""
 
 # The shell an exec step runs on each platform. The command string is appended last
 [general.shell]
-darwin = ["/bin/bash", "-lc"]
+darwin = ["/bin/bash", "-c"]
 linux = ["/bin/bash", "-lc"]
 windows = ['C:\Windows\System32\cmd.exe', "/c"]
 
@@ -58,6 +58,7 @@ text = "#E8EEFF"
 # See https://github.com/y3owk1n/neru/blob/main/docs/reference/cli.md
 [hotkeys]
 "Ctrl+Primary+Space" = "hints"
+"Primary+Shift+Space" = "exec ~/.local/bin/neru-ko-hints --action left_click"  # 한글 두벌식·초성 검색
 "Primary+Shift+G" = "__disabled__"            # grid 단축키 끔 (줄만 지우면 기본값이 다시 들어옴)
 "Primary+Shift+B" = "bisect"
 "Primary+Shift+C" = "__disabled__"            # recursive_grid 단축키 끔 (줄만 지우면 기본값이 다시 들어옴)
@@ -173,8 +174,9 @@ visible_check_enabled = false
 "Shift+M" = "action middle_click"
 "Shift+I" = "action left_click --state down"
 "Shift+U" = "action left_click --state up"
-"Up" = "action move_mouse_relative --dx=0 --dy=-10"
-"Down" = "action move_mouse_relative --dx=0 --dy=10"
+"Up" = "action cycle_hint --backward"
+"Down" = "action cycle_hint"
+"Return" = ["action left_click", "idle"]
 "Left" = "action move_mouse_relative --dx=-10 --dy=0"
 "Right" = "action move_mouse_relative --dx=10 --dy=0"
 
@@ -200,9 +202,11 @@ y_offset = 24
 width = 320                                 # px
 
 [hints.boundary_highlight]
-enabled = false
-border_width = 1
-border_radius = -1                          # -1 = auto pill
+enabled = true
+border_width = 2
+border_radius = 4
+border_color = "#B334C759"                  # #AARRGGBB
+background_color = "#2634C759"
 
 [hints.vision]
 detect_text = true
