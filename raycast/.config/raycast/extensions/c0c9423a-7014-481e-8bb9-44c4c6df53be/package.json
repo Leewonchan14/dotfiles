@@ -64,9 +64,12 @@
               "appName",
               "childProcessCount",
               "childProcessIds",
+              "killChildProcessIds",
+              "childProcesses",
               "startedAt",
               "isNotResponding",
-              "gpu"
+              "gpu",
+              "responsiblePid"
             ]
           },
           "sortOrder": {
@@ -124,6 +127,22 @@
                 "type": "number"
               }
             },
+            "killChildProcessIds": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "macOS grouped rows: the part of `childProcessIds` that Kill and Restart end. A group also\nholds processes that are only responsible to the app, such as commands started in a\nterminal, and those stay running. Unset means every child is ended."
+            },
+            "childProcesses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              },
+              "description": "macOS grouped rows: the grouped processes themselves, so a search can reach into the group."
+            },
             "startedAt": {
               "type": "string",
               "description": "Windows only: when the process was created, as an opaque token. Process ids are reused\nafter a process exits; id and creation time together name one process for good."
@@ -135,6 +154,10 @@
             "gpu": {
               "type": "number",
               "description": "Windows only: GPU usage in percent. Unset when the system has no GPU counters."
+            },
+            "responsiblePid": {
+              "type": "number",
+              "description": "macOS only: responsible owner process ID from responsibility_get_pid_responsible_for_pid."
             }
           },
           "required": [
