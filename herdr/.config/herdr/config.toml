@@ -8,12 +8,6 @@ move_tab_next = "prefix+>"
 edit_scrollback = "" # 아래 색상 버전(prefix+e)으로 대체
 
 [[keys.command]]
-key = "prefix+shift+s"
-type = "plugin_action"
-command = "Leewonchan14.herdr-flash.open"
-description = "Flash (jump & yank)"
-
-[[keys.command]]
 key = "prefix+e"
 type = "pane"
 description = "Scrollback in nvim (color)"
