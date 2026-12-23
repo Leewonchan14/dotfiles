@@ -1,5 +1,5 @@
 # links.pl(목록)과 link-hints.pl(화면 라벨)이 함께 쓰는 함수.
-use strict; use warnings; use utf8; use JSON::PP;
+use strict; use warnings; use utf8; use JSON::PP; use Encode ();
 
 my $herdr = $ENV{HERDR_BIN_PATH} || 'herdr';
 my $char = qr/[A-Za-z0-9\-._~:\/?#@!\$&()*+,;=%\[\]]/;
@@ -28,7 +28,7 @@ sub clean {
   return $url;
 }
 
-# 줄마다 URL을 찾아 { line, col(칸), raw(그 줄에 보이는 만큼), url(이어 붙인 것) } 목록을 돌려준다
+# 줄마다 URL을 찾아 { line, col(칸), raw(그 줄에 보이는 만큼), url(이어 붙인 것), spans([줄, 시작, 끝] 목록) }을 돌려준다
 sub find_urls {
   my ($width, @lines) = @_;
   s/\s+$// for @lines;
@@ -37,14 +37,114 @@ sub find_urls {
     while ($lines[$n] =~ /(https?:\/\/$char+)/g) {
       my ($raw, $start, $end) = ($1, $-[1], $+[1]);
       my ($full, $at) = ($raw, $n);
+      my @spans = ([$n, $start, $end]);
       # 터미널이나 Claude Code가 줄 끝에서 끊은 URL은 다음 줄과 이어 붙인다
       while ($width && $end == length($lines[$at]) && cells($lines[$at]) >= $width - 6 && $at < $#lines
              && $lines[$at + 1] =~ /^\s*($char+)/ && $1 !~ /^https?:/) {
         $full .= $1; $end = $+[1]; $at++;
+        push @spans, [$at, $-[1], $end];
       }
       my $url = clean($full);
       next if $url !~ m{^https?://[^/]};
-      push @found, { line => $n, col => cells(substr($lines[$n], 0, $start)), raw => clean($raw), url => $url };
+      push @found, { line => $n, col => cells(substr($lines[$n], 0, $start)), raw => clean($raw), url => $url, spans => \@spans };
+    }
+  }
+  return @found;
+}
+
+# 여는 것이 뜻 있는 파일이면 참. 폴더와 실행 바이너리는 뺀다
+sub is_file { my $f = Encode::encode_utf8(shift); return -f $f && !(-x $f && -B $f) }
+
+# git 저장소의 파일을 이름별로 모아 둔다. 경로 일부만 나온 파일(views.py:42)을 찾는 데 쓴다
+my %project;
+sub project_files {
+  my $cwd = shift;
+  return $project{$cwd} //= do {
+    my $git = sub {
+      open(my $fh, '-|', 'sh', '-c', 'exec git -C "$0" "$@" 2>/dev/null', Encode::encode_utf8($cwd), @_) or return '';
+      local $/; my $out = <$fh> // ''; utf8::decode($out); $out;
+    };
+    chomp(my $top = $git->('rev-parse', '--show-toplevel'));
+    my (%names, %seen);
+    if ($top ne '') {
+      for my $f (split /\0/, $git->('ls-files', '-zco', '--exclude-standard', '--full-name', ':/')) {
+        push @{ $names{ $f =~ s{.*/}{}sr } }, $f unless $seen{$f}++;
+      }
+    }
+    { top => $top, names => \%names };
+  };
+}
+
+# 화면에 적힌 경로를 실제 파일의 절대 경로로 바꾼다. 파일이 없으면 undef
+sub resolve_file {
+  my ($path, $cwd) = @_;
+  return if $path !~ m{[/.]} || $path !~ m{[^/.]$};
+  $path =~ s{^~(?=/)}{$ENV{HOME}};
+  if ($path =~ m{^/}) { return is_file($path) ? $path =~ s{^/+}{/}r : undef }
+  return if !defined $cwd;
+  $path =~ s{^(?:\./)+}{};
+  for my $p ($path, $path =~ m{^[ab]/(.+)}s) { return "$cwd/$p" if is_file("$cwd/$p") } # a/, b/는 git diff의 접두사
+  $path =~ s{^\.\.\./}{}; # git diff --stat이 줄인 앞부분
+  my $project = project_files($cwd);
+  for my $p ($path, $path =~ m{^[ab]/(.+)}s) {
+    my @same = grep { $_ eq $p || substr($_, -length($p) - 1) eq "/$p" } @{ $project->{names}{ $p =~ s{.*/}{}sr } || [] };
+    return "$project->{top}/$same[0]" if @same == 1 && is_file("$project->{top}/$same[0]");
+  }
+  return;
+}
+
+# 줄마다 실제로 있는 파일의 경로를 찾아 { line, col(칸), path(절대 경로), at(줄 번호), atcol } 목록을 돌려준다.
+# $urls는 find_urls의 결과다. URL 안의 경로는 파일로 보지 않는다. 공백이 든 경로는 찾지 않는다
+my $word = qr/[^\s"'`<>|\x{2500}-\x{257F}]/;
+sub find_paths {
+  my ($width, $cwd, $urls, @lines) = @_;
+  s/\s+$// for @lines;
+  my (@found, %used);
+  push @{ $used{ $_->[0] } }, $_ for map { @{ $_->{spans} } } @$urls;
+  for my $n (0 .. $#lines) {
+    while ($lines[$n] =~ /($word+)/g) {
+      my ($text, $start) = ($1, $-[1]);
+      my @spans = ([$n, $start, $+[1]]);
+      my @joints = (my $len = length $text);
+      # 줄 끝에서 끊긴 경로는 다음 줄과 이어 붙인 것부터 찾는다
+      while ($width && @spans < 5 && $spans[-1][2] == length($lines[ $spans[-1][0] ]) && $spans[-1][0] < $#lines
+             && cells($lines[ $spans[-1][0] ]) >= $width - 6 && $lines[ $spans[-1][0] + 1 ] =~ /^\s*($word+)/) {
+        $text .= $1; push @spans, [$spans[-1][0] + 1, $-[1], $+[1]]; push @joints, length $text;
+      }
+      my @starts = (0); push @starts, $+[0] while $text =~ /[(\[{=:,]/g;
+      my %ends = map { $_ => 1 } @joints;
+      $ends{ $-[0] } = 1 while $text =~ /[(\[{}\]):,;#]|(?<=[\x21-\x7E])[^\x21-\x7E]/g;
+      my @ends = sort { $b <=> $a } keys %ends;
+      my $done = 0;
+      for my $s (@starts) {
+        last if $s >= $len;
+        next if $s < $done || grep { $start + $s >= $_->[1] && $start + $s < $_->[2] } @{ $used{$n} || [] };
+        for my $e (@ends) {
+          last if $e <= $s;
+          my $rest = substr($text, $e);
+          next if $rest =~ /^\x{2026}/; # …로 잘린 경로
+          my $name = substr($text, $s, $e - $s) =~ s/[.,;:!?]+$//r;
+          my $path = resolve_file($name, $cwd) // next;
+          # 이 경로가 차지한 자리는 다시 찾지 않는다
+          my $from = 0;
+          my $tail = '';
+          for my $span (@spans) {
+            my $size = $span->[2] - $span->[1];
+            if ($e > $from) {
+              my $stop = $e - $from < $size ? $span->[1] + $e - $from : $span->[2];
+              push @{ $used{ $span->[0] } }, [$span->[0], $span->[1], $stop];
+              $tail = substr($lines[ $span->[0] ], $stop);
+            }
+            $from += $size;
+          }
+          # a.py:42:7 · a.ts(42,7) · a.py#L42 · Python 오류의 "a.py", line 42
+          my ($at, $atcol) = $rest =~ /^:(\d+)(?::(\d+))?/ ? ($1, $2) : $rest =~ /^\((\d+)(?:,(\d+))?\)/ ? ($1, $2)
+                           : $rest =~ /^#L(\d+)/ ? ($1) : $tail =~ /^["'], line (\d+)/ ? ($1) : ();
+          push @found, { line => $n, col => cells(substr($lines[$n], 0, $start + $s)), path => $path, at => $at, atcol => $atcol };
+          $done = $e;
+          last;
+        }
+      }
     }
   }
   return @found;

@@ -25,7 +25,7 @@ macOS 설정과 개발 환경을 Git으로 관리하는 워크스페이스입니
 | **Homebrew (Brewfile)** | ✅ | ❌ | macOS 전용 패키지 매니저 |
 | **Karabiner-Elements** | ✅ | ❌ | 키보드 리매퍼 (macOS 전용) |
 | **Ghostty** | ✅ | ❌ | 터미널 (키바인딩·폰트·테마, macOS 전용) |
-| **herdr** | ✅ | ❌ | 터미널 작업 공간 (키바인딩, 링크 선택·스크롤백 스크립트, macOS 기준) |
+| **herdr** | ✅ | ❌ | 터미널 작업 공간 (키바인딩, 링크·파일 열기, 스크롤백 스크립트, macOS 기준) |
 | **LinearMouse** | ✅ | ❌ | 마우스·스크롤 설정 (macOS 전용) |
 | **Neru** | ✅ | ❌ | 키보드로 클릭·스크롤·vim 이동 (macOS 전용, mise로 설치) |
 | **Hammerspoon** | ✅ | ❌ | 창 관리자 (macOS 전용) |
