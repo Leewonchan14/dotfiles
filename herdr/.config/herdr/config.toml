@@ -52,7 +52,8 @@ rows = [
 ]
 
 [experimental]
-switch_ascii_input_source_in_prefix = true
+# true면 prefix가 끝날 때 이전 입력 소스(한글)로 되돌린다. 영어 전환은 Karabiner가 맡는다
+switch_ascii_input_source_in_prefix = false
 
 [ui.toast]
 delivery = "system"
