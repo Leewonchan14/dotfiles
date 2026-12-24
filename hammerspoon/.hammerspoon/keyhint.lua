@@ -107,7 +107,7 @@ local function hide()
   stop(showTimer); stop(hideTimer); stop(limitTimer)
   showTimer, hideTimer, limitTimer = nil, nil, nil
   if M.navTap then M.navTap:stop() end
-  if visible then canvases[current]:hide(0.1) end
+  if visible then canvases[current]:hide() end
   current, visible = nil, false
 end
 
@@ -131,7 +131,8 @@ local function show()
     x, y = area.x + area.w - size.w - 16, area.y + area.h - size.h - 16
   end
   c:topLeft({ x = x, y = y })
-  c:show(0.1)
+  -- fade를 쓰지 않는다: 켜고 끄기가 겹치면 중간 투명도가 저장돼 창이 계속 투명해진다
+  c:show()
   visible = true
   if name == "rcmd" then
     M.navTap:start()
