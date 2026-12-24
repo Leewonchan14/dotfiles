@@ -17,7 +17,7 @@
                                 "from": { "key_code": "spacebar" },
                                 "parameters": {
                                     "basic.to_if_alone_timeout_milliseconds": 10000,
-                                    "basic.to_if_held_down_threshold_milliseconds": 400
+                                    "basic.to_if_held_down_threshold_milliseconds": 100
                                 },
                                 "to": [
                                     {
