@@ -52,8 +52,9 @@ sub find_urls {
   return @found;
 }
 
-# 여는 것이 뜻 있는 파일이면 참. 폴더와 실행 바이너리는 뺀다
+# 여는 것이 뜻 있는 파일이면 참. 실행 바이너리는 뺀다
 sub is_file { my $f = Encode::encode_utf8(shift); return -f $f && !(-x $f && -B $f) }
+sub is_dir { return -d Encode::encode_utf8(shift) }
 
 # git 저장소의 파일을 이름별로 모아 둔다. 경로 일부만 나온 파일(views.py:42)을 찾는 데 쓴다
 my %project;
@@ -75,17 +76,20 @@ sub project_files {
   };
 }
 
-# 화면에 적힌 경로를 실제 파일의 절대 경로로 바꾼다. 파일이 없으면 undef
+# 화면에 적힌 경로를 실제 파일이나 폴더의 절대 경로로 바꾼다. 없으면 undef
 sub resolve_file {
   my ($path, $cwd) = @_;
-  return if $path !~ m{[/.]} || $path !~ m{[^/.]$};
+  return if $path !~ m{[/.]} || $path !~ m{[^/.~]}; # /, ./, ../, ~/ 만 있는 것은 뺀다
+  my $slash = $path =~ s{/+$}{};
   $path =~ s{^~(?=/)}{$ENV{HOME}};
-  if ($path =~ m{^/}) { return is_file($path) ? $path =~ s{^/+}{/}r : undef }
+  if ($path =~ m{^/}) { return is_dir($path) || !$slash && is_file($path) ? $path =~ s{^/+}{/}r : undef }
   return if !defined $cwd;
   $path =~ s{^(?:\./)+}{};
-  for my $p ($path, $path =~ m{^[ab]/(.+)}s) { return "$cwd/$p" if is_file("$cwd/$p") } # a/, b/는 git diff의 접두사
+  for my $p ($path, $path =~ m{^[ab]/(.+)}s) { return "$cwd/$p" if is_dir("$cwd/$p") || !$slash && is_file("$cwd/$p") } # a/, b/는 git diff의 접두사
   $path =~ s{^\.\.\./}{}; # git diff --stat이 줄인 앞부분
   my $project = project_files($cwd);
+  return "$project->{top}/$path" if $project->{top} ne '' && is_dir("$project->{top}/$path"); # 폴더는 저장소 맨 위 기준까지만 찾는다
+  return if $slash;
   for my $p ($path, $path =~ m{^[ab]/(.+)}s) {
     my @same = grep { $_ eq $p || substr($_, -length($p) - 1) eq "/$p" } @{ $project->{names}{ $p =~ s{.*/}{}sr } || [] };
     return "$project->{top}/$same[0]" if @same == 1 && is_file("$project->{top}/$same[0]");
@@ -93,7 +97,7 @@ sub resolve_file {
   return;
 }
 
-# 줄마다 실제로 있는 파일의 경로를 찾아 { line, col(칸), path(절대 경로), at(줄 번호), atcol } 목록을 돌려준다.
+# 줄마다 실제로 있는 파일과 폴더의 경로를 찾아 { line, col(칸), path(절대 경로), at(줄 번호), atcol } 목록을 돌려준다.
 # $urls는 find_urls의 결과다. URL 안의 경로는 파일로 보지 않는다. 공백이 든 경로는 찾지 않는다
 my $word = qr/[^\s"'`<>|\x{2500}-\x{257F}]/;
 sub find_paths {
@@ -125,6 +129,8 @@ sub find_paths {
           next if $rest =~ /^\x{2026}/; # …로 잘린 경로
           my $name = substr($text, $s, $e - $s) =~ s/[.,;:!?]+$//r;
           my $path = resolve_file($name, $cwd) // next;
+          my $dir = is_dir($path);
+          next if $dir && $rest =~ /^[(\[{]/; # src/{a,b}.py의 src/
           # 이 경로가 차지한 자리는 다시 찾지 않는다
           my $from = 0;
           my $tail = '';
@@ -140,6 +146,7 @@ sub find_paths {
           # a.py:42:7 · a.ts(42,7) · a.py#L42 · Python 오류의 "a.py", line 42
           my ($at, $atcol) = $rest =~ /^:(\d+)(?::(\d+))?/ ? ($1, $2) : $rest =~ /^\((\d+)(?:,(\d+))?\)/ ? ($1, $2)
                            : $rest =~ /^#L(\d+)/ ? ($1) : $tail =~ /^["'], line (\d+)/ ? ($1) : ();
+          ($at, $atcol) = () if $dir;
           push @found, { line => $n, col => cells(substr($lines[$n], 0, $start + $s)), path => $path, at => $at, atcol => $atcol };
           $done = $e;
           last;
