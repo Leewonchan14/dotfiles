@@ -157,6 +157,11 @@ hs.shutdownCallback = function()
 end
 
 -- ─────────────────────────────────────────────
+-- Karabiner 모드 키를 누르고 있으면 키 배열 안내를 띄운다 (keyhint.lua)
+-- ─────────────────────────────────────────────
+require("keyhint")
+
+-- ─────────────────────────────────────────────
 -- 로딩 완료 알림
 -- ─────────────────────────────────────────────
 hs.alert.show("🍯 Hammerspoon loaded!\nCmd+Option+V → 이미지 붙여넣기\nShift+Option+E → 창 OCR → nvim")
