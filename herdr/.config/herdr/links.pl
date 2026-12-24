@@ -19,7 +19,7 @@ if (!@urls) { print "\n  이 pane에 링크가 없습니다. Enter를 누르면 
 
 use File::Temp 'tempfile';
 my ($tmp, $path) = tempfile(UNLINK => 1);
-print $tmp "$_\n" for @urls; close $tmp;
+binmode $tmp, ':utf8'; print $tmp "$_\n" for @urls; close $tmp;
 open(STDIN, '<', $path) or die $!;
 $ENV{FZF_DEFAULT_OPTS} = '--ignore-case --wrap'; # 전역 설정의 파일 미리보기·file 헤더는 URL에서 오류를 낸다
 open(my $fzf, '-|', 'fzf', '--multi', '--no-sort', '--layout=reverse', '--height=100%', '--prompt=link> ',
