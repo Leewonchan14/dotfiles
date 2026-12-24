@@ -38,7 +38,7 @@ for arg in args {
       if error == nil {
         if let id = app?.bundleIdentifier { runOpen(["-b", id]) }
       } else {
-        runOpen([arg])
+        runOpen([url.absoluteString]) // 한글 도메인은 xn-- 형태로 바꿔 넘긴다
       }
       if verbose { print("\(error == nil ? app?.bundleIdentifier ?? "?" : "browser")\t\(arg)") }
       group.leave()

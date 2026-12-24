@@ -138,7 +138,7 @@ sub act {
     return;
   }
   # 떼어내면 pane이 닫힐 때 herdr가 함께 끝낼 수 있어 열릴 때까지 기다린다 (보통 0.1초)
-  system("$FindBin::Bin/open-link", $t->{url});
+  system("$FindBin::Bin/open-link", Encode::encode_utf8($t->{url}));
 }
 
 my $typed = '';

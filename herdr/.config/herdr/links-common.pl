@@ -3,6 +3,16 @@ use strict; use warnings; use utf8; use JSON::PP; use Encode ();
 
 my $herdr = $ENV{HERDR_BIN_PATH} || 'herdr';
 my $char = qr/[A-Za-z0-9\-._~:\/?#@!\$&()*+,;=%\[\]]/;
+# 도메인. 한글 이름표(한글.example.com)도 읽되, 뒤에 붙은 조사(example.com이)는 넣지 않으려고 이름표마다 한글이나 영문 하나로만 본다
+my $name = qr/(?:[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?|\p{Hangul}(?:[\p{Hangul}0-9\-]*[\p{Hangul}0-9])?)/;
+my $after = qr/(?:(?::\d+)?(?:[\/?#]$char*)?)/;
+# https:// 없이 적힌 주소. 파일 이름이나 코드(a.py, logger.info)와 헷갈리지 않게 아는 최상위 도메인만 받고,
+# 코드에도 흔한 것(this.app, Mail.app)은 한글 이름이거나 세 마디 이상이거나 경로가 있을 때만 받는다
+my $bare = qr/(?<![A-Za-z0-9.\-_\/\\@~%\$])(?!(?:com|org|net)\.)(?:
+    (?:$name\.)+(?:com|net|org|kr|io|ai|gg|xyz|biz|edu|gov|jp|uk|de|eu)
+  | (?:(?=\p{Hangul})$name\.|$name\.$name\.)(?:$name\.)*(?:app|dev|me|co|so|site|shop|store|online|cloud|tech|info|page|link|blog)
+  | $name\.(?:app|dev|me|co|so|site|shop|store|online|cloud|tech|info|page|link|blog)(?=\/)
+)(?![A-Za-z0-9_\-@]|\.[A-Za-z0-9])$after/x;
 
 sub run { open(my $fh, '-|', $herdr, @_) or die "herdr: $!\n"; local $/; my $out = <$fh>; return $out // '' }
 sub run_json { return eval { decode_json(run(@_))->{result} } || {} }
@@ -34,19 +44,21 @@ sub find_urls {
   s/\s+$// for @lines;
   my @found;
   for my $n (0 .. $#lines) {
-    while ($lines[$n] =~ /(https?:\/\/$char+)/g) {
+    while ($lines[$n] =~ /(https?:\/\/(?:(?:$name\.)*\p{Hangul}[\p{Hangul}0-9\-]*\.(?:$name\.)*(?:[A-Za-z]{2,}|\p{Hangul}+)$after|$char+)|$bare)/g) {
       my ($raw, $start, $end) = ($1, $-[1], $+[1]);
+      my $scheme = $raw =~ m{^https?://} ? '' : 'https://';
       my ($full, $at) = ($raw, $n);
       my @spans = ([$n, $start, $end]);
       # 터미널이나 Claude Code가 줄 끝에서 끊은 URL은 다음 줄과 이어 붙인다
-      while ($width && $end == length($lines[$at]) && cells($lines[$at]) >= $width - 6 && $at < $#lines
+      # (경로 없이 도메인만 있으면 다음 줄은 본문이므로 잇지 않는다)
+      while ($width && ($scheme eq '' || $raw =~ /\//) && $end == length($lines[$at]) && cells($lines[$at]) >= $width - 6 && $at < $#lines
              && $lines[$at + 1] =~ /^\s*($char+)/ && $1 !~ /^https?:/) {
         $full .= $1; $end = $+[1]; $at++;
         push @spans, [$at, $-[1], $end];
       }
-      my $url = clean($full);
+      my $url = $scheme . clean($full);
       next if $url !~ m{^https?://[^/]};
-      push @found, { line => $n, col => cells(substr($lines[$n], 0, $start)), raw => clean($raw), url => $url, spans => \@spans };
+      push @found, { line => $n, col => cells(substr($lines[$n], 0, $start)), raw => $scheme . clean($raw), url => $url, spans => \@spans };
     }
   }
   return @found;
