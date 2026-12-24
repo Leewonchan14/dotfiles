@@ -13,11 +13,11 @@ type = "pane"
 description = "Scrollback in nvim (color)"
 command = "sh ~/.config/herdr/scrollback.sh"
 
-# 화면의 링크와 파일 경로에 라벨을 붙여 연다. 파일은 VS Code, Space 뒤 라벨은 nvim. 화면 밖으로 지나간 링크는 prefix+shift+f 목록에서 고른다
+# 화면의 링크와 파일·폴더 경로에 라벨을 붙여 연다. 파일과 폴더는 VS Code, Space 뒤 라벨은 nvim. 화면 밖으로 지나간 링크는 prefix+shift+f 목록에서 고른다
 [[keys.command]]
 key = "prefix+f"
 type = "pane"
-description = "Open link or file on screen (hints)"
+description = "Open link, file or folder on screen (hints)"
 command = "perl ~/.config/herdr/link-hints.pl"
 
 [[keys.command]]

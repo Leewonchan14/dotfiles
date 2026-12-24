@@ -1,6 +1,6 @@
 #!/usr/bin/perl
-# 화면에 보이는 링크와 파일 경로에 라벨을 붙이고, 라벨 글자를 누르면 연다 (prefix+f).
-# 라벨 열기(링크는 open-link, 파일은 VS Code) · Space 뒤 라벨은 파일을 nvim으로 열기 · Shift+라벨 주소나 경로 복사 · Esc 닫기.
+# 화면에 보이는 링크와 파일·폴더 경로에 라벨을 붙이고, 라벨 글자를 누르면 연다 (prefix+f).
+# 라벨 열기(링크는 open-link, 파일과 폴더는 VS Code) · Space 뒤 라벨은 nvim으로 열기 · Shift+라벨 주소나 경로 복사 · Esc 닫기.
 # 같은 링크와 같은 파일(줄 번호까지)에는 같은 라벨이 붙는다.
 # herdr의 type = "pane" 명령으로 실행한다. 이 pane이 탭 전체를 덮으므로 원래 화면을 제자리에 다시 그린다.
 use strict; use warnings; use utf8; use FindBin;
@@ -109,8 +109,8 @@ sub draw {
     # 그래도 가려진 링크는 가장 가까운 칸에 라벨을 둔다
     $out .= sprintf("\e[%d;%dH%s%s\e[0m", clamp($h->{row}, $rows - 1) + 1, clamp($h->{col}, $cols - length $label) + 1, $nvim ? $NVIM : $LABEL, $label);
   }
-  $out .= sprintf("\e[%d;1H%s 화면에 링크나 파일이 없습니다. 아무 키나 누르면 닫힙니다. \e[0m", $rows, $LABEL) if !@hits;
-  $out .= sprintf("\e[%d;1H%s nvim으로 열 파일을 고르세요. Space를 다시 누르면 VS Code로 엽니다. \e[0m", $rows, $NVIM) if $nvim;
+  $out .= sprintf("\e[%d;1H%s 화면에 링크나 파일, 폴더가 없습니다. 아무 키나 누르면 닫힙니다. \e[0m", $rows, $LABEL) if !@hits;
+  $out .= sprintf("\e[%d;1H%s nvim으로 열 파일이나 폴더를 고르세요. Space를 다시 누르면 VS Code로 엽니다. \e[0m", $rows, $NVIM) if $nvim;
   print $out;
 }
 
@@ -134,7 +134,7 @@ sub act {
       system('stty', $saved); print "\e[?7h\e[?25h\e[0m\e[2J\e[H";
       exec 'nvim', ($t->{at} ? sprintf('+call cursor(%d,%d)', $t->{at}, $t->{atcol} || 1) : ()), '--', $path;
     }
-    system('code', '--goto', join(':', $path, grep { defined } @$t{qw(at atcol)}));
+    system('code', is_dir($t->{path}) ? $path : ('--goto', join(':', $path, grep { defined } @$t{qw(at atcol)})));
     return;
   }
   # 떼어내면 pane이 닫힐 때 herdr가 함께 끝낼 수 있어 열릴 때까지 기다린다 (보통 0.1초)
