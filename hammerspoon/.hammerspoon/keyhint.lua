@@ -21,7 +21,7 @@ local modes = {
     },
   },
   space = {
-    delay = 0, -- 기다리는 시간은 karabiner.json의 to_if_held_down(0.1초)이 정한다
+    delay = 0, -- 기다리는 시간은 karabiner.json의 to_if_held_down(0.2초)이 정한다
     keys = {
       { "W", "-" }, { "E", "{" }, { "R", "}" }, { "T", "&" }, false, { "U", "7" }, { "I", "8" }, { "O", "9" },
       { "S", "=" }, { "D", "(" }, { "F", ")" }, { "G", "|" }, false, { "J", "4" }, { "K", "5" }, { "L", "6" },
