@@ -4,7 +4,7 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "Space 누른 채 → 숫자/기호 레이어 (단독이면 공백)",
+                        "description": "Space 0.1초 누른 채 → 숫자/기호 레이어 (단독이면 공백)",
                         "manipulators": [
                             {
                                 "conditions": [
@@ -77,6 +77,11 @@
                                         "value": 1
                                     },
                                     {
+                                        "name": "space_symbol_hint",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
                                         "name": "mouse_keys_mode_v4",
                                         "type": "variable_unless",
                                         "value": 1
@@ -101,6 +106,11 @@
                                 "conditions": [
                                     {
                                         "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_hint",
                                         "type": "variable_if",
                                         "value": 1
                                     },
@@ -133,6 +143,11 @@
                                         "value": 1
                                     },
                                     {
+                                        "name": "space_symbol_hint",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
                                         "name": "mouse_keys_mode_v4",
                                         "type": "variable_unless",
                                         "value": 1
@@ -157,6 +172,11 @@
                                 "conditions": [
                                     {
                                         "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_hint",
                                         "type": "variable_if",
                                         "value": 1
                                     },
@@ -189,6 +209,11 @@
                                         "value": 1
                                     },
                                     {
+                                        "name": "space_symbol_hint",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
                                         "name": "mouse_keys_mode_v4",
                                         "type": "variable_unless",
                                         "value": 1
@@ -213,6 +238,11 @@
                                 "conditions": [
                                     {
                                         "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_hint",
                                         "type": "variable_if",
                                         "value": 1
                                     },
@@ -245,6 +275,11 @@
                                         "value": 1
                                     },
                                     {
+                                        "name": "space_symbol_hint",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
                                         "name": "mouse_keys_mode_v4",
                                         "type": "variable_unless",
                                         "value": 1
@@ -269,6 +304,11 @@
                                 "conditions": [
                                     {
                                         "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_hint",
                                         "type": "variable_if",
                                         "value": 1
                                     },
@@ -301,6 +341,11 @@
                                         "value": 1
                                     },
                                     {
+                                        "name": "space_symbol_hint",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
                                         "name": "mouse_keys_mode_v4",
                                         "type": "variable_unless",
                                         "value": 1
@@ -325,6 +370,11 @@
                                 "conditions": [
                                     {
                                         "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_hint",
                                         "type": "variable_if",
                                         "value": 1
                                     },
@@ -357,6 +407,11 @@
                                         "value": 1
                                     },
                                     {
+                                        "name": "space_symbol_hint",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
                                         "name": "mouse_keys_mode_v4",
                                         "type": "variable_unless",
                                         "value": 1
@@ -381,6 +436,11 @@
                                 "conditions": [
                                     {
                                         "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_hint",
                                         "type": "variable_if",
                                         "value": 1
                                     },
@@ -416,6 +476,11 @@
                                         "value": 1
                                     },
                                     {
+                                        "name": "space_symbol_hint",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
                                         "name": "mouse_keys_mode_v4",
                                         "type": "variable_unless",
                                         "value": 1
@@ -443,6 +508,11 @@
                                 "conditions": [
                                     {
                                         "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_hint",
                                         "type": "variable_if",
                                         "value": 1
                                     },
@@ -478,6 +548,11 @@
                                         "value": 1
                                     },
                                     {
+                                        "name": "space_symbol_hint",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
                                         "name": "mouse_keys_mode_v4",
                                         "type": "variable_unless",
                                         "value": 1
@@ -502,6 +577,11 @@
                                 "conditions": [
                                     {
                                         "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_hint",
                                         "type": "variable_if",
                                         "value": 1
                                     },
@@ -537,6 +617,11 @@
                                         "value": 1
                                     },
                                     {
+                                        "name": "space_symbol_hint",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
                                         "name": "mouse_keys_mode_v4",
                                         "type": "variable_unless",
                                         "value": 1
@@ -564,6 +649,11 @@
                                 "conditions": [
                                     {
                                         "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_hint",
                                         "type": "variable_if",
                                         "value": 1
                                     },
@@ -599,6 +689,11 @@
                                         "value": 1
                                     },
                                     {
+                                        "name": "space_symbol_hint",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
                                         "name": "mouse_keys_mode_v4",
                                         "type": "variable_unless",
                                         "value": 1
@@ -626,6 +721,11 @@
                                 "conditions": [
                                     {
                                         "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_hint",
                                         "type": "variable_if",
                                         "value": 1
                                     },
@@ -658,6 +758,11 @@
                                         "value": 1
                                     },
                                     {
+                                        "name": "space_symbol_hint",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
                                         "name": "mouse_keys_mode_v4",
                                         "type": "variable_unless",
                                         "value": 1
@@ -686,6 +791,11 @@
                                         "value": 1
                                     },
                                     {
+                                        "name": "space_symbol_hint",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
                                         "name": "mouse_keys_mode_v4",
                                         "type": "variable_unless",
                                         "value": 1
@@ -706,6 +816,688 @@
                                         "key_code": "8",
                                         "modifiers": ["left_shift"]
                                     }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "u" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "u" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "i" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "i" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "o" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "o" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "j" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "j" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "k" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "k" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "l" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "l" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "m" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "m" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "comma" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "comma" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "period" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "period" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "n" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "n" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "w" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "w" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "e" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "e" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "r" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "r" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "t" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "t" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "s" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "s" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "d" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "d" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "f" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "f" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "g" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "g" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "x" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "x" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "c" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "c" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "v" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "v" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "space_symbol_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "space_symbol_used",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "mouse_keys_mode_v4",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": { "key_code": "b" },
+                                "to": [
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "set_variable": {
+                                            "name": "space_symbol_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "key_code": "b" }
                                 ],
                                 "type": "basic"
                             },
