@@ -16,6 +16,9 @@ pi/.pi/.pi/
 # tmux — TPM 플러그인 (TPM이 자동 설치, git submodule 미사용)
 tmux/.config/tmux/plugins/
 
+# raycast — 직접 만든 확장의 빌드 결과 (소스는 raycast/raycast-extensions/)
+raycast/.config/raycast/extensions/open-with-clipboard/
+
 # karabiner — 자동 백업
 karabiner/.config/karabiner/automatic_backups/
 
