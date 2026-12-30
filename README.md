@@ -88,7 +88,7 @@ stow --no-folding herdr  # ~/.config/herdr/ (소켓·로그가 저장소에 섞�
 stow linearmouse  # ~/.config/linearmouse/
 stow neru         # ~/.config/neru/config.toml
 stow hammerspoon  # ~/.hammerspoon/
-stow raycast      # Raycast 설정
+stow raycast      # Raycast 설정, ~/raycast-extensions/ (직접 만든 확장)
 
 # 기타
 stow cmux         # ~/.config/cmux/
@@ -97,6 +97,16 @@ stow vscode       # VS Code 설정
 
 > **한 번에 적용하기:** `stow */` 명령어로 모든 패키지를 한 번에 적용할 수 있습니다.  
 > 단, 일부 패키지가 중복 파일이 있으면 에러가 발생하므로, 최초에는 하나씩 적용하는 것을 권장합니다.
+
+#### 직접 만든 Raycast 확장 등록
+
+`raycast/raycast-extensions/`에는 소스만 있습니다. 새 Mac에서는 한 번 빌드해야 Raycast에 나타납니다.
+
+```bash
+cd ~/raycast-extensions/open-with
+npm ci
+npm run dev       # "built extension successfully"가 나오면 Ctrl+C
+```
 
 ### 5. pi 설정 복원
 

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "open-with-clipboard",
+  "title": "Open With",
+  "description": "최근 클립보드의 파일·경로·URL을 고른 앱으로 엽니다",
+  "icon": "icon.png",
+  "author": "local",
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "open-with",
+      "title": "Open With",
+      "subtitle": "Clipboard",
+      "description": "최근 클립보드 항목을 골라 원하는 앱으로 엽니다",
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.18.1"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}
